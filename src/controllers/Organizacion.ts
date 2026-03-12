@@ -50,5 +50,13 @@ const deleteOrganizacion = async (req: Request, res: Response, next: NextFunctio
         return res.status(500).json({ error });
     }
 };
+const getUsuariosByOrganizacionId = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const organizacion = await OrganizacionService.getUsuariosOrganizacion(req.params.organizacionId);
+        return organizacion ? res.status(200).json(organizacion) : res.status(404).json({ message: 'not found' });
+    } catch (error) {
+        return res.status(500).json({ error });
+    }
+};
 
-export default { createOrganizacion, readOrganizacion, readAll, updateOrganizacion, deleteOrganizacion };
+export default { createOrganizacion, readOrganizacion, readAll, updateOrganizacion, deleteOrganizacion, getUsuariosByOrganizacionId };

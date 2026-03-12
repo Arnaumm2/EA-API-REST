@@ -1,12 +1,25 @@
 import mongoose from 'mongoose';
 import Usuario, { IUsuarioModel, IUsuario } from '../models/Usuario';
+import Organizacion from '../models/Organizacion';
 
 const createUsuario = async (data: Partial<IUsuario>): Promise<IUsuarioModel> => {
-    const usuario = new Usuario({
+     const usuario = new Usuario({
         _id: new mongoose.Types.ObjectId(),
         ...data
     });
-    return await usuario.save();
+
+    const savedUsuario = await usuario.save();
+
+    if (!data.organizacion) {
+        throw new Error("Organizacion requerida");
+    }
+
+    await Organizacion.findByIdAndUpdate(
+        data.organizacion.toString(),
+        { $push: { usuarios: savedUsuario._id } }
+    );
+
+    return savedUsuario;
 };
 
 const getUsuario = async (usuarioId: string): Promise<IUsuarioModel | null> => {

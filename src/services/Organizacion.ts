@@ -30,4 +30,12 @@ const deleteOrganizacion = async (organizacionId: string): Promise<IOrganizacion
     return await Organizacion.findByIdAndDelete(organizacionId);
 };
 
-export default { createOrganizacion, getOrganizacion, getAllOrganizaciones, updateOrganizacion, deleteOrganizacion };
+const getUsuariosOrganizacion = async (organizacionId: string): Promise<IOrganizacionModel | null >=> {
+    /*const organization = await Organizacion.findById(organizacionId);
+    if(organization){
+        return await organization.populate('usuario').lean();
+    }return null*/
+    return await Organizacion.findById(organizacionId).populate('usuarios').lean();
+}
+
+export default { createOrganizacion, getOrganizacion, getAllOrganizaciones, updateOrganizacion, deleteOrganizacion, getUsuariosOrganizacion };
